@@ -16,8 +16,7 @@ const FeaturedProjects = () => {
         if (!mounted) return;
         setProjects(data);
       } finally {
-        if (!mounted) return;
-        setLoading(false);
+        if (mounted) setLoading(false);
       }
     };
 

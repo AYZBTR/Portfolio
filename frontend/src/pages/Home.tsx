@@ -7,7 +7,7 @@ import ContactSection from "../components/ContactSection";
 import { fetchSiteSettings } from "../services/settingsApi";
 import type { SiteSettings } from "../services/settingsApi";
 
-import { useScroll } from "../contexts/ScrollContext";
+import { useScroll } from "../hooks/useScroll";
 
 // Default settings to show immediately while API loads
 const DEFAULT_SETTINGS: SiteSettings = {

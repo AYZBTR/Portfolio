@@ -1,9 +1,9 @@
 import { SignedIn, SignedOut, RedirectToSignIn, useAuth } from "@clerk/clerk-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import api from "../services/api";
 import AccessDenied from "../pages/Admin/AccessDenied";
 
-export default function AdminRoute({ children }: { children: JSX.Element }) {
+export default function AdminRoute({ children }: { children: ReactElement }) {
   const { getToken } = useAuth();
 
   const [loading, setLoading] = useState(true);
@@ -23,12 +23,11 @@ export default function AdminRoute({ children }: { children: JSX.Element }) {
 
         if (!mounted) return;
         setAllowed(true);
-      } catch (err) {
+      } catch {
         if (!mounted) return;
         setAllowed(false);
       } finally {
-        if (!mounted) return;
-        setLoading(false);
+        if (mounted) setLoading(false);
       }
     };
 

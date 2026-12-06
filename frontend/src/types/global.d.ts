@@ -1,6 +1,14 @@
 declare global {
   interface Window {
-    locoScroll: any;
+    locoScroll?: {
+      update: () => void;
+      scrollTo: (target: Element | string | number, options?: { offset?: number }) => void;
+    };
+    Clerk?: {
+      session?: {
+        getToken: () => Promise<string | null>;
+      } | null;
+    };
   }
 }
 
