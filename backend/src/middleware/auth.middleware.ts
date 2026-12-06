@@ -10,56 +10,40 @@ export default async function authMiddleware(
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      console.log("❌ No valid auth header");
       return res.status(401).json({ message: "Unauthorized" });
     }
 
     const token = authHeader.split(" ")[1];
 
     if (!token) {
-      console.log("❌ No token found");
       return res.status(401).json({ message: "Missing token" });
     }
 
     // Verify the token with Clerk
     const decoded = await clerkClient.verifyToken(token);
-    
+
     if (!decoded || !decoded.sub) {
-      console.log("❌ Invalid token");
       return res.status(401).json({ message: "Invalid token" });
     }
-
-    console.log("✅ Token verified, user ID:", decoded.sub);
 
     // Get user details from Clerk
     const user = await clerkClient.users.getUser(decoded.sub);
     const userEmail = user.emailAddresses[0]?.emailAddress;
     const adminEmail = process.env.ADMIN_EMAIL;
 
-    console.log(`👤 User email: ${userEmail}`);
-    console.log(`🔑 Admin email: ${adminEmail}`);
-
-    if (userEmail !== adminEmail) {
-      console.log(`❌ Access denied for:  ${userEmail}`);
-      return res.status(403).json({ 
-        message: "Forbidden:  Admin access only",
-        userEmail,
-        adminEmail 
-      });
+    // Never reveal which email is the admin, to the client or in logs.
+    if (!adminEmail || userEmail !== adminEmail) {
+      console.warn("Admin access denied for user", decoded.sub);
+      return res.status(403).json({ message: "Forbidden" });
     }
 
-    console.log(`✅ Admin verified:  ${userEmail}`);
-    
     // Attach user to request
     (req as any).user = user;
     (req as any).auth = decoded;
-    
+
     next();
-  } catch (error:  any) {
-    console.error("❌ Auth middleware error:", error. message);
-    return res.status(401).json({ 
-      message: "Authentication failed",
-      error: error. message 
-    });
+  } catch (error: any) {
+    console.error("Auth middleware error:", error?.message);
+    return res.status(401).json({ message: "Authentication failed" });
   }
 }
