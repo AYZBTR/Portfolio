@@ -58,7 +58,7 @@ const hideNavbar = isAdminRoute || isProjectDetailPage;
 });
 
         // Listen to scroll events for navbar background change
-        locoScrollRef.current.on("scroll", (args:  any) => {
+        locoScrollRef.current.on("scroll", (args: { scroll: { y: number } }) => {
           setScrolled(args.scroll. y > 50);
         });
 
@@ -73,7 +73,7 @@ const hideNavbar = isAdminRoute || isProjectDetailPage;
 
       try {
         locoScrollRef.current?.destroy();
-      } catch (e) {
+      } catch {
         // ignore errors during destroy
       }
       locoScrollRef.current = null;

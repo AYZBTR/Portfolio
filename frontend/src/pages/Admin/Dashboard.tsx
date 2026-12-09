@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ADMIN_ROUTES from "../../config/adminRoutes";
 import { useClerk } from "@clerk/clerk-react";
+import type { Project } from "../../services/projectService";
 
 export default function Dashboard() {
-  const [projects, setProjects] = useState<any[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
   const { signOut } = useClerk();
 
   const token = localStorage.getItem("token");
@@ -24,7 +25,13 @@ export default function Dashboard() {
   };
 
   useEffect(() => {
-    fetchProjects();
+    let active = true;
+    api.get<Project[]>("/projects").then((res) => {
+      if (active) setProjects(res.data);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (

@@ -8,7 +8,7 @@ import { fetchSiteSettings } from "../services/settingsApi";
 import type { SiteSettings } from "../services/settingsApi";
 import { getInitialSettings } from "../services/contentCache";
 
-import { useScroll } from "../contexts/ScrollContext";
+import { useScroll } from "../hooks/useScroll";
 
 export default function Home() {
   const { updateScroll } = useScroll();

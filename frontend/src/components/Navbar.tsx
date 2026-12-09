@@ -2,13 +2,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Home, FolderKanban, UserRound, Mail, LogIn } from "lucide-react";
 
-// allow window.locoScroll
-declare global {
-  interface Window {
-    locoScroll: any;
-  }
-}
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
