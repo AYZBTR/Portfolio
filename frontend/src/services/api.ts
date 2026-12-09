@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { type InternalAxiosRequestConfig } from "axios";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
@@ -6,7 +6,7 @@ const api = axios.create({
 });
 
 // Helper: decide if request needs auth header
-function shouldAttachAuth(config: any) {
+function shouldAttachAuth(config: InternalAxiosRequestConfig) {
   const method = (config.method || "get").toLowerCase();
   const url = (config.url || "").toString();
 
@@ -26,10 +26,9 @@ api.interceptors.request.use(async (config) => {
   try {
     if (!shouldAttachAuth(config)) return config;
 
-    const token = await (window as any).Clerk?.session?.getToken();
+    const token = await window.Clerk?.session?.getToken();
 
     if (token) {
-      config.headers = config.headers || {};
       config.headers.Authorization = `Bearer ${token}`;
       console.log("✅ Added Clerk token to request");
     } else {

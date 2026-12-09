@@ -1,4 +1,4 @@
-import { useScroll } from "../contexts/ScrollContext";
+import { useScroll } from "../hooks/useScroll";
 import type { HeroSettings } from "../services/settingsApi";
 import {
   SiReact,

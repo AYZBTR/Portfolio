@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ComponentType } from "react";
 import emailjs from "@emailjs/browser";
 import {
   Mail,
@@ -59,7 +59,7 @@ export default function ContactSection({ contact }: ContactSectionProps) {
 
   // NEW: Icon mapping for platforms
   const getIconForPlatform = (platform: string) => {
-    const icons: Record<string, any> = {
+    const icons: Record<string, ComponentType<{ size?: number; className?: string }>> = {
       'GitHub': Github,
       'LinkedIn': Linkedin,
       'Twitter': Twitter,
