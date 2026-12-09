@@ -1,0 +1,54 @@
+{
+  "settings": {
+    "hero": {
+      "name": "Aayush",
+      "title": "Full-Stack / Network Engineer",
+      "subtitle": "I build modern web apps & secure networks.",
+      "primaryCtaLabel": "View Projects",
+      "secondaryCtaLabel": "Contact Me",
+      "heroImageUrl": "https://www.image2url.com/r2/default/images/1776635451419-6ba41fd2-adab-42db-af4b-e0b9011ff456.png",
+      "resumeUrl": "https://res.cloudinary.com/du9frjm4u/image/upload/v1777494548/portfolio_resume/resume.pdf"
+    },
+    "about": {
+      "headline": "About Me",
+      "description": "I'm Aayush — an Information Technology Engineer based in Finland.\n\nI just graduated from South-Eastern Finland University of Applied Sciences (XAMK) with a B.Eng in Information Technology, and the work I care about most sits where networking meets software: building infrastructure that's segmented sensibly, monitored properly, and actually secure rather than just configured.\n\nFor my final-year thesis I designed and built a three-tier enterprise network from scratch — staging Cisco hardware, layering open-source security tools on top (Pi-hole, Suricata, FreeRADIUS), and testing the whole thing end to end. It taught me how much of \"security\" is really about discipline: clean cabling, careful documentation, and verifying things actually work instead of assuming they do.\n\nOn the software side, I spent five months at Metatavu Oy as a full-stack developer, building scalable web applications with React, TypeScript, and Node.js. That experience grounded me in shipping things that real people depend on — and in working with teams who care about doing it well.\n\nThese days I split my curiosity between packets and pixels. If you're working on something interesting in networking, security, or full-stack development — or just want to talk shop — feel free to reach out.",
+      "skills": ["React", "TypeScript", "Node.js", "Express", "MongoDB", "PostgreSQL", "Python", "C++", "JavaScript", "TailwindCSS", "AWS", "Azure", "Docker", "Git", "CI/CD", "Jenkins", "GitLab", "REST APIs", "Cisco CCNA", "Network Security", "IoT", "Linux", "Agile/Scrum"]
+    },
+    "contact": {
+      "email": "daabh001@gmail.com",
+      "location": "Oulu, Finland",
+      "socialLinks": [
+        { "platform": "GitHub", "url": "https://github.com/AYZBTR" },
+        { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/ayzbtr/" },
+        { "platform": "Instagram", "url": "https://www.instagram.com/_ayzbtr_/" },
+        { "platform": "Twitter", "url": "https://x.com/ayzbtr" }
+      ]
+    }
+  },
+  "projects": [
+    {
+      "_id": "696d0ce92f0dd13015a6852b",
+      "title": "Design, Implementation, and Security of a Hierarchical Enterprise Network using cisco and open source technologies",
+      "description": "This project presents the design and implementation of a secure, scalable hierarchical enterprise network using Cisco networking devices integrated with open-source technologies.\nThe network follows the access–distribution–edge model and implements VLAN segmentation, inter-VLAN routing, redundancy using EtherChannel, and centralized network services. Security mechanisms such as ACLs, port security, DHCP snooping, Dynamic ARP Inspection, IDS, and 802.1X authentication were deployed to enhance network protection.\nOpen-source tools including Pi-hole (DNS/DHCP), Suricata (IDS), EveBox, and FreeRADIUS were integrated to provide cost-effective enterprise-grade services. The solution was implemented and tested in a laboratory environment, validating connectivity, segmentation, security posture, and performance reliability.",
+      "tags": ["Networking", "Cisco", "Enterprise Network", "VLAN", "Inter-VLAN Routing", "Network Security", "Pi-hole", "Suricata", "FreeRADIUS", "IDS", "DHCP", "DNS"],
+      "imageUrl": "https://www.image2url.com/r2/default/images/1776636805530-9ef1d1ba-b6ba-4499-a8b7-cddfe6629d57.png",
+      "images": [],
+      "githubUrl": "",
+      "liveDemoUrl": "https://www.theseus.fi/handle/10024/913662",
+      "createdAt": "2026-01-18T16:40:09.218Z",
+      "updatedAt": "2026-04-19T22:13:39.678Z"
+    },
+    {
+      "_id": "696d0d3c2f0dd13015a68545",
+      "title": "Modern Full-Stack Portfolio Website with Admin Dashboard",
+      "description": "A stunning, fully responsive portfolio website built with the MERN stack (MongoDB, Express, React, Node.js) featuring smooth animations, dynamic content management, and modern UI/UX design.  \n\nThis project showcases my ability to build production-ready full-stack applications with:  \n\n🎨 Frontend Excellence: \n- Built with React 18, TypeScript, and Tailwind CSS for pixel-perfect, responsive design\n- Smooth scroll animations using Locomotive Scroll for an immersive user experience\n- Beautiful gradient effects, hover animations, and micro-interactions\n- Fully responsive design optimized for all devices (mobile, tablet, desktop)\n- Dark theme with glassmorphism effects and modern aesthetics\n\n🔧 Backend Architecture:\n- RESTful API built with Node.js and Express. js\n- MongoDB database with Mongoose ODM for flexible data modeling\n- Secure authentication using Clerk for admin dashboard access\n- CRUD operations for dynamic project and settings management\n- Cloudinary integration for image uploads and optimization\n\n✨ Key Features:\n- Dynamic project showcase with filtering and detailed project pages\n- Admin dashboard for real-time content management (create, edit, delete projects)\n- Contact form with EmailJS integration for direct communication\n- Smooth page transitions and scroll-based animations\n- SEO-optimized structure and metadata\n- Custom-designed components with reusable architecture\n\n🛠️ Technical Highlights:\n- Component-based architecture with React hooks (useState, useEffect, useContext)\n- React Router v6 for seamless client-side routing\n- Axios for efficient API calls and error handling\n- Protected routes for secure admin access\n- Environment variables for configuration management\n- Clean code structure following best practices and SOLID principles\n\nThis portfolio demonstrates modern web development practices, attention to detail in design, and the ability to create sophisticated user experiences while maintaining clean, maintainable code. ",
+      "tags": ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Locomotive Scroll", "Clerk", "EmailJS", "REST API", "Full-Stack", "MERN", "Cloudinary", "Responsive Design"],
+      "imageUrl": "https://i.imgur.com/2bBAEPg.png",
+      "images": ["https://www.image2url.com/r2/default/images/1776636950687-a841512a-09b4-4a9b-916f-cd3be36ca558.png"],
+      "githubUrl": "https://github.com/AYZBTR/Portfolio",
+      "liveDemoUrl": "https://portfolio-frontend-delta-rust.vercel.app",
+      "createdAt": "2026-01-18T16:41:32.154Z",
+      "updatedAt": "2026-04-19T22:16:04.027Z"
+    }
+  ]
+}

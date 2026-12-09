@@ -2,36 +2,43 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getProjectById } from "../services/projectService";
 import type { Project } from "../services/projectService";
+import { findInitialProject } from "../services/contentCache";
 import { ArrowLeft, Github, ExternalLink, Calendar, Tag, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [project, setProject] = useState<Project | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  // Show the project from cache/snapshot instantly when we have it, then
+  // refresh from the API (which may be waking up from sleep).
+  const [fetched, setFetched] = useState<{ id: string; project: Project } | null>(null);
+  const [failedId, setFailedId] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
+  const project: Project | null =
+    (id && fetched?.id === id ? fetched.project : null) ?? (id ? findInitialProject(id) : null);
+  const error = !id
+    ? "No project ID provided"
+    : !project && failedId === id
+      ? "Failed to load project"
+      : "";
+  const loading = !project && !error;
+
   useEffect(() => {
-    const loadProject = async () => {
-      if (!id) {
-        setError("No project ID provided");
-        setLoading(false);
-        return;
-      }
+    if (!id) return;
+    let mounted = true;
 
-      try {
-        const data = await getProjectById(id);
-        setProject(data);
-        setLoading(false);
-      } catch (err) {
+    getProjectById(id)
+      .then((data) => {
+        if (mounted) setFetched({ id, project: data });
+      })
+      .catch((err) => {
         console.error("Failed to load project:", err);
-        setError("Failed to load project");
-        setLoading(false);
-      }
-    };
+        if (mounted) setFailedId(id);
+      });
 
-    loadProject();
+    return () => {
+      mounted = false;
+    };
   }, [id]);
 
   // Get all images (main + additional)

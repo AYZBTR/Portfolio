@@ -1,27 +1,25 @@
 import { useEffect, useState } from "react";
 import { getProjects } from "../services/projectService";
+import { getInitialProjects } from "../services/contentCache";
 import type { Project } from "../services/projectService";
 import { Link } from "react-router-dom";
 
 const FeaturedProjects = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Show cached/snapshot projects immediately; replace with live data when
+  // the API responds (it can take 20-50s if the free-tier backend is asleep).
+  const [projects, setProjects] = useState<Project[]>(getInitialProjects);
 
   useEffect(() => {
     let mounted = true;
 
-    const loadProjects = async () => {
-      try {
-        const data = await getProjects();
-        if (!mounted) return;
-        setProjects(data);
-      } finally {
-        if (!mounted) return;
-        setLoading(false);
-      }
-    };
+    getProjects()
+      .then((data) => {
+        if (mounted) setProjects(data);
+      })
+      .catch((err) => {
+        console.warn("Using cached projects; API unavailable:", err?.message);
+      });
 
-    loadProjects();
     return () => {
       mounted = false;
     };
@@ -38,36 +36,10 @@ const FeaturedProjects = () => {
           <h2 className="text-4xl md:text-5xl font-extrabold text-white">
             Featured Projects
           </h2>
-
-          {loading && (
-            <div className="flex items-center gap-3 text-sm text-blue-200 bg-blue-500/20 border border-blue-500/30 px-4 py-2 rounded-lg">
-              <span className="inline-block animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-blue-300" />
-              Loading projects…
-            </div>
-          )}
         </div>
 
-        {/* Loading skeleton */}
-        {loading && projects.length === 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <div
-                key={i}
-                className="bg-gray-800/50 border border-gray-700 rounded-2xl overflow-hidden"
-              >
-                <div className="h-48 bg-gray-700/40 animate-pulse" />
-                <div className="p-6 space-y-3">
-                  <div className="h-5 w-2/3 bg-gray-700/40 rounded animate-pulse" />
-                  <div className="h-4 w-full bg-gray-700/30 rounded animate-pulse" />
-                  <div className="h-4 w-5/6 bg-gray-700/30 rounded animate-pulse" />
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
         {/* Real content */}
-        {!loading && projects.length === 0 ? (
+        {projects.length === 0 ? (
           <div className="text-center py-20">
             <div className="text-8xl mb-6">📂</div>
             <p className="text-gray-400 text-2xl mb-4">No projects yet</p>

@@ -1,4 +1,5 @@
 import api from "./api";
+import { saveProjects } from "./contentCache";
 
 export interface Project {
   _id: string;
@@ -13,43 +14,16 @@ export interface Project {
   updatedAt?: string;
 }
 
-const FALLBACK_PROJECTS: Project[] = [
-  {
-    _id: "fallback-portfolio",
-    title: "Full‑Stack Portfolio + Admin CMS Dashboard",
-    description:
-      "Portfolio with admin CMS to manage projects and site settings. Includes Cloudinary uploads and protected admin routes.",
-    tags: ["React", "TypeScript", "Node.js", "MongoDB", "Cloudinary"],
-    imageUrl: "",
-    images: [],
-    githubUrl: "https://github.com/AYZBTR/Portfolio",
-    liveDemoUrl: "",
-  },
-];
-
-function delay(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
+/**
+ * Fetches the live project list. Callers render cached/snapshot projects
+ * first (see contentCache.ts) and swap these in when they arrive, so there
+ * is no need to race a short timeout here.
+ */
 export async function getProjects(): Promise<Project[]> {
-  try {
-    // ✅ Race the API call vs a short timeout.
-    // If API is slow (Render cold start), we show fallback immediately.
-    const apiPromise = api.get<Project[]>("/projects").then((r) => r.data ?? []);
-    const timeoutPromise = delay(2500).then(() => "timeout" as const);
-
-    const result = await Promise.race([apiPromise, timeoutPromise]);
-
-    if (result === "timeout") {
-      console.warn("Projects API slow; showing fallback projects.");
-      return FALLBACK_PROJECTS;
-    }
-
-    return result.length > 0 ? result : FALLBACK_PROJECTS;
-  } catch (error) {
-    console.error("Error fetching projects:", error);
-    return FALLBACK_PROJECTS;
-  }
+  const res = await api.get<Project[]>("/projects");
+  const projects = Array.isArray(res.data) ? res.data : [];
+  saveProjects(projects);
+  return projects;
 }
 
 export async function getProjectById(id: string): Promise<Project> {

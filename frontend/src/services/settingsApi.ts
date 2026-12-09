@@ -1,4 +1,5 @@
 import api from "./api";
+import { saveSettings } from "./contentCache";
 
 export interface HeroSettings {
   name: string;
@@ -37,6 +38,7 @@ export interface SiteSettings {
 
 export async function fetchSiteSettings(): Promise<SiteSettings> {
   const res = await api.get<SiteSettings>("/settings");
+  saveSettings(res.data);
   return res.data;
 }
 
