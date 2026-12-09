@@ -7,8 +7,23 @@ import {
   Linkedin,
   Mail,
   GraduationCap,
+  ChevronDown,
 } from "lucide-react";
+import { useState } from "react";
 import type { AboutSettings } from "../services/settingsApi";
+
+const DEFAULT_STORY =
+  "I'm a passionate Full-Stack & Network Engineer focused on building modern, fast, and scalable web applications.";
+
+// Split story text into paragraphs. Prefer blank-line breaks; fall back to single
+// line breaks when the text has no blank lines.
+function splitParagraphs(text: string): string[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  const byBlankLine = trimmed.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (byBlankLine.length > 1) return byBlankLine;
+  return trimmed.split(/\n/).map((p) => p.trim()).filter(Boolean);
+}
 
 interface AboutSectionProps {
   about: AboutSettings;
@@ -16,6 +31,9 @@ interface AboutSectionProps {
 }
 
 export default function AboutSection({ about, resumeUrl }: AboutSectionProps) {
+  const [storyExpanded, setStoryExpanded] = useState(false);
+  const storyParagraphs = splitParagraphs(about.description || DEFAULT_STORY);
+  const [firstParagraph, ...restParagraphs] = storyParagraphs;
   // Use skills from settings, fallback to defaults if empty
   const skills =
     about.skills && about.skills.length > 0
@@ -138,10 +156,37 @@ export default function AboutSection({ about, resumeUrl }: AboutSectionProps) {
                 </span>
                 My Story
               </h3>
-              <div className="text-gray-300 text-lg leading-relaxed whitespace-pre-wrap">
-                {about.description ||
-                  "I'm a passionate Full-Stack & Network Engineer focused on building modern, fast, and scalable web applications. "}
+              <div className="text-gray-300 text-lg leading-relaxed space-y-4">
+                <p className="whitespace-pre-wrap">{firstParagraph}</p>
+                {restParagraphs.length > 0 && (
+                  // On mobile the rest is hidden until "Read more"; on md+ it always shows.
+                  <div
+                    id="my-story-more"
+                    className={`space-y-4 ${storyExpanded ? "block" : "hidden"} md:block`}
+                  >
+                    {restParagraphs.map((paragraph, index) => (
+                      <p key={index} className="whitespace-pre-wrap">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                )}
               </div>
+              {restParagraphs.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setStoryExpanded((v) => !v)}
+                  aria-expanded={storyExpanded}
+                  aria-controls="my-story-more"
+                  className="md:hidden mt-4 inline-flex items-center gap-1 text-indigo-400 hover:text-indigo-300 font-semibold transition-colors"
+                >
+                  {storyExpanded ? "Show less" : "Read more"}
+                  <ChevronDown
+                    size={18}
+                    className={`transition-transform duration-300 ${storyExpanded ? "rotate-180" : ""}`}
+                  />
+                </button>
+              )}
             </div>
 
             {/* Education */}
